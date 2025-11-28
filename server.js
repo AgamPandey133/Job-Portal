@@ -12,6 +12,9 @@ import connectDB from "./config/db.js";
 //routes imports
 import testRoutes from "./routes/testRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import errorMiddleware from "./middlewares/errorMiddleware.js";
+import jobsRoutes from "./routes/jobsRoute.js"
+import userRoutes from "./routes/userRoutes.js";
 
 dotenv.config();
 
@@ -31,5 +34,10 @@ app.use(morgan('dev'));
 //routes
 app.use('/api/v1/test', testRoutes);
 app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/user", userRoutes);
+app.use("/api/v1/job", jobsRoutes);
+
+//validation middleware
+app.use(errorMiddleware);
 
 app.listen(PORT, () => { console.log(`Mode SERVER Running in ${process.env.DEV_MODE} at 8080`) });
